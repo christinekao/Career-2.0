@@ -55,3 +55,6 @@ li strong { color: #1f5c4d; font-size: .78rem; letter-spacing: .04em; }
   .panel-heading { display: grid; }
   .state-chip { justify-self: start; }
 }
+
+.workbench-entry { display: inline-block; background: #1f5c4d; color: white; padding: .7rem 1rem; border-radius: .6rem; font-weight: 700; text-decoration: none; }
+.workbench-entry:focus-visible { outline: 3px solid #a15b00; outline-offset: 3px; }

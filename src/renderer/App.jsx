@@ -257,6 +257,7 @@ export default function App() {
   return (
     <main className="intelligence-shell">
       <header className="hero">
+        <a className="workbench-entry" href="./career-workspace.html">開啟我的求職工作台</a>
         <p className="eyebrow">Career 2.0 · M2 intelligence</p>
         <h1>Opportunity intelligence</h1>
         <p className="status-value" data-testid="application-status">{status.phase || 'starting'}</p>

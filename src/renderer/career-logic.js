@@ -146,7 +146,9 @@
     const story=stories.filter(s=>Array.isArray(s.refs)&&s.refs.some(id=>matchedIds.has(id))&&english(s.en))
       .sort((a,b)=>score(tokens(b.en),query)-score(tokens(a.en),query))[0];
     if(story) questions.push({question:(Array.isArray(story.questions)?story.questions:[]).find(english)||'Could you walk me through a relevant example in more detail?',answer:story.en,sourceId:story.refs.find(id=>matchedIds.has(id)),storyId:story.id});
-    const cvText=[text(profile.name),[profile.email,profile.location].map(text).filter(Boolean).join(' · '),text(job.role),'','Selected Experience',...cvLines,...(skills.size?['','Skills',[...skills].slice(0,12).join(' · ')]:[])].join('\n').trim();
+    const contact = text(profile.contact) || [profile.email,profile.location].map(text).filter(Boolean).join(' · ');
+    const experience = text(profile.experience);
+    const cvText=[text(profile.name),contact,text(job.role),'','Selected Experience',...(experience?[experience]:[]),...cvLines,...(skills.size?['','Skills',[...skills].slice(0,12).join(' · ')]:[])].join('\n').trim();
     return {cvText,questions,sources,createdAt:new Date().toISOString()};
   }
   const api={digest,readWord,generate};
